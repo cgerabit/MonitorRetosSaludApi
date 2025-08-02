@@ -1,0 +1,336 @@
+{
+  "info": {
+    "name": "API Retos de Bienestar",
+    "description": "Colección completa para probar la API de Retos de Bienestar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "General",
+      "item": [
+        {
+          "name": "Información de la API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Estado de Salud",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Crear Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ana García\",\n  \"email\": \"ana.garcia@email.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Listar Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retos",
+      "item": [
+        {
+          "name": "Crear Reto - Meta Acumulativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"70,000 Pasos en 7 Días\",\n  \"type\": \"steps\",\n  \"startDate\": \"2025-08-01T00:00:00.000Z\",\n  \"endDate\": \"2025-08-07T23:59:59.000Z\",\n  \"goal\": {\n    \"value\": 70000,\n    \"isDaily\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/challenges",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "challenges"]
+            }
+          }
+        },
+        {
+          "name": "Crear Reto - Meta Diaria",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dormir 8 Horas - 5 de 7 Días\",\n  \"type\": \"sleep\",\n  \"startDate\": \"2025-08-01T00:00:00.000Z\",\n  \"endDate\": \"2025-08-07T23:59:59.000Z\",\n  \"goal\": {\n    \"value\": 8,\n    \"isDaily\": true,\n    \"daysRequired\": 5\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/challenges",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "challenges"]
+            }
+          }
+        },
+        {
+          "name": "Listar Retos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/challenges",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "challenges"]
+            }
+          }
+        },
+        {
+          "name": "Retos Activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/challenges/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "challenges", "active"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Reto por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/challenges/{{challengeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "challenges", "{{challengeId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Participación en Retos",
+      "item": [
+        {
+          "name": "Unirse a Reto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"challengeId\": \"{{challengeId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user-challenges/join",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user-challenges", "join"]
+            }
+          }
+        },
+        {
+          "name": "Retos de Usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/user-challenges/user/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user-challenges", "user", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Leaderboard de Reto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/user-challenges/leaderboard/{{challengeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user-challenges", "leaderboard", "{{challengeId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actividades",
+      "item": [
+        {
+          "name": "Registrar Pasos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"date\": \"2025-08-01\",\n  \"type\": \"steps\",\n  \"value\": 12000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/activities",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "activities"]
+            }
+          }
+        },
+        {
+          "name": "Registrar Sueño",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"date\": \"2025-08-01\",\n  \"type\": \"sleep\",\n  \"value\": 8.5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/activities",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "activities"]
+            }
+          }
+        },
+        {
+          "name": "Registrar Cardio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"date\": \"2025-08-01\",\n  \"type\": \"cardio_points\",\n  \"value\": 75\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/activities",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "activities"]
+            }
+          }
+        },
+        {
+          "name": "Actividades de Usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/activities/user/{{userId}}?type=steps&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "activities", "user", "{{userId}}"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "steps"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resumen de Actividad por Fecha",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/activities/user/{{userId}}/summary?date=2025-08-01",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "activities", "user", "{{userId}}", "summary"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2025-08-01"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
